@@ -3,7 +3,7 @@ torch>=2.0.0
 torchvision>=0.15.0
 
 # Computer Vision & Image Processing
-opencv-python>=4.9.0
+opencv-python==4.10.0.84
 Pillow>=9.0.0
 
 # Natural Language Processing & Transformers
