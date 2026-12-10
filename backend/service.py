@@ -38,8 +38,12 @@ class EmotionRecognitionService:
         self.text_predictor = TextEmotionPredictor(device=self.device)
 
         # 4. Initialize Trimodal Attention Fusion Predictor
-        self.fusion_predictor = MultimodalPredictorV2(device=self.device)
-
+        self.fusion_predictor = MultimodalPredictorV2(
+            device=self.device,
+            face_predictor=self.face_predictor,
+            audio_predictor=self.audio_predictor,
+            text_predictor=self.text_predictor,
+        )
         # 5. Initialize OpenCV Haar Cascade Face Detector
         cascade_file = "haarcascade_frontalface_default.xml"
         if not os.path.exists(cascade_file) and hasattr(cv2, "data"):
